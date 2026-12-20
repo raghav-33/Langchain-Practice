@@ -6,6 +6,23 @@ Person give a feedback about a product .
 our system will analyze feedback whether it is positive or negative . 
 if feedback is positive sytem will reply thanks , 
 if negative then reply we will connect will customer care.
+
+*********************************************************************
+1. RunnableLambda
+RunnableLambda converts a normal Python function into a LangChain Runnable.
+It allows you to execute your own Python logic inside an LCEL chain.
+
+Example: 
+from langchain_core.runnables import RunnableLambda
+def convert_text(text):
+    return text.upper()
+
+runnable = RunnableLambda(convert_text)
+result = runnable.invoke("hello raghav")
+print(result)
+
+2.RunnableBranch
+RunnableBranch is used to execute Multiple Parallel different chains.
 '''
 
 from langchain_openai import ChatOpenAI
